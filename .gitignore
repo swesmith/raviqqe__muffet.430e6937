@@ -1,0 +1,8 @@
+*.snap
+.snapcraft
+coverage.txt
+dist
+muffet
+parts
+prime
+stage
