@@ -59,9 +59,9 @@ func (f *linkFetcher) sendRequestWithCache(u string) (int, page, error) {
 	s, p, err := f.sendRequest(u)
 
 	if err == nil {
-		store(fetchResult{s, p})
-	} else {
 		store(err)
+	} else {
+		store(fetchResult{s, p})
 	}
 
 	return s, p, err
