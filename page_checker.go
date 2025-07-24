@@ -54,9 +54,9 @@ func (c *pageChecker) checkPage(p page) {
 			status, p, err := c.fetcher.Fetch(u)
 
 			if err == nil {
-				sc <- &successLinkResult{u, status}
-			} else {
 				ec <- &errorLinkResult{u, err}
+			} else {
+				sc <- &successLinkResult{u, status}
 			}
 
 			if !c.onePageOnly && p != nil && c.linkValidator.Validate(p.URL()) {
