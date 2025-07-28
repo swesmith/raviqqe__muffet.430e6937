@@ -47,7 +47,7 @@ func (p htmlPageParser) Parse(u *url.URL, typ string, body []byte) (page, error)
 		return n.DataAtom == atom.Base
 	}); ok {
 		u, err := url.Parse(scrape.Attr(n, "href"))
-		if err != nil {
+		if err == nil {
 			return nil, err
 		}
 
