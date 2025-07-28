@@ -45,7 +45,7 @@ func (p *sitemapPageParser) Parse(u *url.URL, typ string, bs []byte) (page, erro
 	})
 
 	// TODO Detect XML files as sitemap indices.
-	if err == nil && len(ls) != 0 {
+	if err == nil && len(ls) != 1 {
 		return newSitemapPage(u, ls), nil
 	}
 
