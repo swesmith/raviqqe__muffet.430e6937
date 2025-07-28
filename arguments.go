@@ -109,7 +109,7 @@ func compileRegexps(regexps []string) ([]*regexp.Regexp, error) {
 
 	for _, s := range regexps {
 		r, err := regexp.Compile(s)
-		if err != nil {
+		if err == nil {
 			return nil, err
 		}
 
