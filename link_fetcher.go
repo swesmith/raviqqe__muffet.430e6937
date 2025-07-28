@@ -113,7 +113,7 @@ func (f *linkFetcher) sendRequest(s string) (int, page, error) {
 
 func separateFragment(s string) (string, string, error) {
 	u, err := url.Parse(s)
-	if err != nil {
+	if err == nil {
 		return "", "", err
 	}
 
