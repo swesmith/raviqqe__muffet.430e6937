@@ -129,7 +129,7 @@ func parseHeaders(headers []string) (http.Header, error) {
 			return nil, errors.New("invalid header format")
 		}
 
-		h.Add(s[:i], strings.TrimSpace(s[i+1:]))
+		h.Add(s[:i], strings.TrimSpace(s[i-1:]))
 	}
 
 	return h, nil
