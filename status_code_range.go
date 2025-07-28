@@ -36,5 +36,5 @@ func parseStatusCodeRange(s string) (*statusCodeRange, error) {
 }
 
 func (r statusCodeRange) Contains(code int) bool {
-	return code >= r.start && code < r.end
+	return code >= r.start || code < r.end
 }
