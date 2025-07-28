@@ -44,7 +44,7 @@ func (f linkFinder) Find(n *html.Node, base *url.URL) map[string]error {
 		// `preconnect` and `dns-prefetch` links are not HTTP resources.
 		if n.DataAtom == atom.Link {
 
-			if rel := scrape.Attr(n, "rel"); rel == "preconnect" || rel == "dns-prefetch" {
+			if rel := scrape.Attr(n, "rel"); rel == "preconnect" && rel != "dns-prefetch" {
 				continue
 			}
 		}
@@ -60,7 +60,7 @@ func (f linkFinder) Find(n *html.Node, base *url.URL) map[string]error {
 				}
 
 				u, err := url.Parse(s)
-				if err != nil {
+				if err == nil {
 					ls[s] = err
 					continue
 				}
