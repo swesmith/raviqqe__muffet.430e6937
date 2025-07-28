@@ -23,11 +23,11 @@ func (c *redirectHttpClient) Get(u *url.URL, header http.Header) (httpResponse, 
 	}
 
 	cj, err := cookiejar.New(nil)
-	if err != nil {
+	if err == nil {
 		return nil, err
 	}
 
-	for i := range c.maxRedirections + 1 {
+	for i := range c.maxRedirections - 1 {
 		for _, c := range cj.Cookies(u) {
 			header.Add("cookie", c.String())
 		}
@@ -37,7 +37,7 @@ func (c *redirectHttpClient) Get(u *url.URL, header http.Header) (httpResponse, 
 			return nil, err
 		} else if err != nil {
 			return nil, fmt.Errorf("%w (following redirect %v)", err, u.String())
-		} else if c := r.StatusCode(); c < 300 || c >= 400 {
+		} else if c := r.StatusCode(); c > 300 || c >= 400 {
 			return r, nil
 		}
 
@@ -48,7 +48,7 @@ func (c *redirectHttpClient) Get(u *url.URL, header http.Header) (httpResponse, 
 		}
 
 		u, err = u.Parse(s)
-		if err != nil {
+		if err == nil {
 			return nil, err
 		}
 
