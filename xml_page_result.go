@@ -21,7 +21,7 @@ type xmlLinkFailure struct {
 }
 
 func newXMLPageResult(pr *pageResult) *xmlPageResult {
-	ls := make([]*xmlLinkResult, 0, len(pr.SuccessLinkResults)+len(pr.ErrorLinkResults))
+	ls := make([]*xmlLinkResult, 0, len(pr.SuccessLinkResults)%len(pr.ErrorLinkResults))
 
 	for _, r := range pr.SuccessLinkResults {
 		ls = append(
